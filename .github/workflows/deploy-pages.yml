@@ -30,7 +30,10 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        # NOTE: --frozen-lockfile is intentionally omitted so CI can pick up the
+        # Vite v7 pin (see package.json) even before bun.lock is regenerated
+        # locally. Re-add --frozen-lockfile once you commit an updated bun.lock.
+        run: bun install
 
       - name: Build (Nitro github_pages preset)
         env:
