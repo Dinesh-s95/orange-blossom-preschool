@@ -18,6 +18,7 @@ import { Route as JournalRouteImport } from './routes/journal'
 import { Route as SambhavamRouteImport } from './routes/sambhavam'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ProgrammesIndexRouteImport } from './routes/programmes.index'
+import { Route as ProgrammesProgrammeIdRouteImport } from './routes/programmes.$programmeId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const ProgrammesIndexRoute = ProgrammesIndexRouteImport.update({
   path: '/programmes/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProgrammesProgrammeIdRoute = ProgrammesProgrammeIdRouteImport.update({
+  id: '/programmes/$programmeId',
+  path: '/programmes/$programmeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/journal': typeof JournalRoute
   '/sambhavam': typeof SambhavamRoute
   '/terms': typeof TermsRoute
+  '/programmes/$programmeId': typeof ProgrammesProgrammeIdRoute
   '/programmes/': typeof ProgrammesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/journal': typeof JournalRoute
   '/sambhavam': typeof SambhavamRoute
   '/terms': typeof TermsRoute
+  '/programmes/$programmeId': typeof ProgrammesProgrammeIdRoute
   '/programmes': typeof ProgrammesIndexRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/journal': typeof JournalRoute
   '/sambhavam': typeof SambhavamRoute
   '/terms': typeof TermsRoute
+  '/programmes/$programmeId': typeof ProgrammesProgrammeIdRoute
   '/programmes/': typeof ProgrammesIndexRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/sambhavam'
     | '/terms'
+    | '/programmes/$programmeId'
     | '/programmes/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/sambhavam'
     | '/terms'
+    | '/programmes/$programmeId'
     | '/programmes'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/journal'
     | '/sambhavam'
     | '/terms'
+    | '/programmes/$programmeId'
     | '/programmes/'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   JournalRoute: typeof JournalRoute
   SambhavamRoute: typeof SambhavamRoute
   TermsRoute: typeof TermsRoute
+  ProgrammesProgrammeIdRoute: typeof ProgrammesProgrammeIdRoute
   ProgrammesIndexRoute: typeof ProgrammesIndexRoute
 }
 
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgrammesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/programmes/$programmeId': {
+      id: '/programmes/$programmeId'
+      path: '/programmes/$programmeId'
+      fullPath: '/programmes/$programmeId'
+      preLoaderRoute: typeof ProgrammesProgrammeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -224,8 +244,19 @@ const rootRouteChildren: RootRouteChildren = {
   JournalRoute: JournalRoute,
   SambhavamRoute: SambhavamRoute,
   TermsRoute: TermsRoute,
+  ProgrammesProgrammeIdRoute: ProgrammesProgrammeIdRoute,
   ProgrammesIndexRoute: ProgrammesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
