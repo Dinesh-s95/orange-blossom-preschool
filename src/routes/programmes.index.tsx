@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 
-export const Route = createFileRoute("/programmes")({
+export const Route = createFileRoute("/programmes/")({
   head: () => ({
     meta: [
       { title: "Programmes | Orange Play School Bangalore" },

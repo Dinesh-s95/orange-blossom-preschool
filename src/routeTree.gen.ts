@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ExpansionRouteImport } from './routes/expansion'
+import { Route as ForABetterWorldRouteImport } from './routes/for-a-better-world'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as SambhavamRouteImport } from './routes/sambhavam'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ProgrammesIndexRouteImport } from './routes/programmes.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpansionRoute = ExpansionRouteImport.update({
+  id: '/expansion',
+  path: '/expansion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForABetterWorldRoute = ForABetterWorldRouteImport.update({
+  id: '/for-a-better-world',
+  path: '/for-a-better-world',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SambhavamRoute = SambhavamRouteImport.update({
+  id: '/sambhavam',
+  path: '/sambhavam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgrammesIndexRoute = ProgrammesIndexRouteImport.update({
+  id: '/programmes/',
+  path: '/programmes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/expansion': typeof ExpansionRoute
+  '/for-a-better-world': typeof ForABetterWorldRoute
+  '/journal': typeof JournalRoute
+  '/sambhavam': typeof SambhavamRoute
+  '/terms': typeof TermsRoute
+  '/programmes/': typeof ProgrammesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/expansion': typeof ExpansionRoute
+  '/for-a-better-world': typeof ForABetterWorldRoute
+  '/journal': typeof JournalRoute
+  '/sambhavam': typeof SambhavamRoute
+  '/terms': typeof TermsRoute
+  '/programmes': typeof ProgrammesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/expansion': typeof ExpansionRoute
+  '/for-a-better-world': typeof ForABetterWorldRoute
+  '/journal': typeof JournalRoute
+  '/sambhavam': typeof SambhavamRoute
+  '/terms': typeof TermsRoute
+  '/programmes/': typeof ProgrammesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/careers'
+    | '/contact'
+    | '/expansion'
+    | '/for-a-better-world'
+    | '/journal'
+    | '/sambhavam'
+    | '/terms'
+    | '/programmes/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/careers'
+    | '/contact'
+    | '/expansion'
+    | '/for-a-better-world'
+    | '/journal'
+    | '/sambhavam'
+    | '/terms'
+    | '/programmes'
+  id:
+    | '__root__'
+    | '/'
+    | '/careers'
+    | '/contact'
+    | '/expansion'
+    | '/for-a-better-world'
+    | '/journal'
+    | '/sambhavam'
+    | '/terms'
+    | '/programmes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CareersRoute: typeof CareersRoute
+  ContactRoute: typeof ContactRoute
+  ExpansionRoute: typeof ExpansionRoute
+  ForABetterWorldRoute: typeof ForABetterWorldRoute
+  JournalRoute: typeof JournalRoute
+  SambhavamRoute: typeof SambhavamRoute
+  TermsRoute: typeof TermsRoute
+  ProgrammesIndexRoute: typeof ProgrammesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expansion': {
+      id: '/expansion'
+      path: '/expansion'
+      fullPath: '/expansion'
+      preLoaderRoute: typeof ExpansionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-a-better-world': {
+      id: '/for-a-better-world'
+      path: '/for-a-better-world'
+      fullPath: '/for-a-better-world'
+      preLoaderRoute: typeof ForABetterWorldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sambhavam': {
+      id: '/sambhavam'
+      path: '/sambhavam'
+      fullPath: '/sambhavam'
+      preLoaderRoute: typeof SambhavamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programmes/': {
+      id: '/programmes/'
+      path: '/programmes'
+      fullPath: '/programmes/'
+      preLoaderRoute: typeof ProgrammesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CareersRoute: CareersRoute,
+  ContactRoute: ContactRoute,
+  ExpansionRoute: ExpansionRoute,
+  ForABetterWorldRoute: ForABetterWorldRoute,
+  JournalRoute: JournalRoute,
+  SambhavamRoute: SambhavamRoute,
+  TermsRoute: TermsRoute,
+  ProgrammesIndexRoute: ProgrammesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
