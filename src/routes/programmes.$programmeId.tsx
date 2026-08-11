@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { programmes } from "@/data/programmes";
+import { ProgrammeEmblem } from "@/components/site/ProgrammeEmblem";
 
 export const Route = createFileRoute("/programmes/$programmeId")({
   loader: ({ params }) => {
@@ -43,12 +44,9 @@ function ProgrammePage() {
         >
           <ArrowLeft className="size-4" /> All programmes
         </Link>
-        <span
-          className={`mt-8 grid size-16 place-items-center rounded-full text-3xl ${programme.tint}`}
-          aria-hidden="true"
-        >
-          {programme.emblem}
-        </span>
+        <div className="mt-8">
+          <ProgrammeEmblem emblem={programme.emblem} tint={programme.tint} size="lg" />
+        </div>
         <p className="eyebrow mt-6 text-meadow">{programme.age}</p>
         <h1 className="display-lg mt-3">{programme.name}</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{programme.line}</p>

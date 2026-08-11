@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { programmes } from "@/data/programmes";
+import { ProgrammeEmblem } from "@/components/site/ProgrammeEmblem";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -191,12 +192,7 @@ function ChooseByAge() {
               params={{ programmeId: p.id }}
               className="group rounded-[--radius-card] border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:shadow-lift"
             >
-              <span
-                className={`grid size-14 place-items-center rounded-full text-2xl ${p.tint}`}
-                aria-hidden="true"
-              >
-                {p.emblem}
-              </span>
+              <ProgrammeEmblem emblem={p.emblem} tint={p.tint} />
               <p className="eyebrow mt-5 text-meadow">{p.age}</p>
               <h3 className="mt-2 font-serif text-2xl">{p.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.line}</p>
