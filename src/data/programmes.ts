@@ -3,7 +3,7 @@ export type Programme = {
   name: string;
   age: string;
   line: string;
-  emblem: string;
+  emblem: "bear" | "owl" | "elephant" | "bunny" | "blocks" | "kite";
   tint: string;
 };
 
@@ -13,7 +13,7 @@ export const programmes: Programme[] = [
     name: "Infant Care",
     age: "6 – 18 months",
     line: "One caregiver for every three babies, with sleep, feed and play logged daily.",
-    emblem: "🐻",
+    emblem: "bear",
     tint: "bg-blush",
   },
   {
@@ -21,7 +21,7 @@ export const programmes: Programme[] = [
     name: "Pre-Toddler",
     age: "18 months – 2 years",
     line: "First steps into a group: sensory play, movement and a very steady routine.",
-    emblem: "🦉",
+    emblem: "owl",
     tint: "bg-sky",
   },
   {
@@ -29,7 +29,7 @@ export const programmes: Programme[] = [
     name: "Toddler",
     age: "2 – 3 years",
     line: "Language, self-help skills and the beginnings of playing alongside others.",
-    emblem: "🐘",
+    emblem: "elephant",
     tint: "bg-meadow-soft",
   },
   {
@@ -37,7 +37,7 @@ export const programmes: Programme[] = [
     name: "LKG",
     age: "3 – 4 years",
     line: "Phonics, early number sense and projects that run across a whole week.",
-    emblem: "🐰",
+    emblem: "bunny",
     tint: "bg-butter",
   },
   {
@@ -45,7 +45,7 @@ export const programmes: Programme[] = [
     name: "UKG",
     age: "4 – 6 years",
     line: "Reading, writing and the confidence to walk into big school unbothered.",
-    emblem: "🧱",
+    emblem: "blocks",
     tint: "bg-accent",
   },
   {
@@ -53,7 +53,7 @@ export const programmes: Programme[] = [
     name: "Daycare",
     age: "6 months – 6 years",
     line: "Extended hours with homework help, hot meals and quiet time until pickup.",
-    emblem: "🪁",
+    emblem: "kite",
     tint: "bg-cream-deep",
   },
 ];
