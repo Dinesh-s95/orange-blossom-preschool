@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Syringe, Backpack, TreeDeciduous, GraduationCap } from "lucide-react";
 import { programmes } from "@/data/programmes";
 import { ProgrammeEmblem } from "@/components/site/ProgrammeEmblem";
 
@@ -85,10 +85,10 @@ const voices = [
 ];
 
 const betterWorld = [
-  { icon: "💉", text: "Insulin sponsorship for children with Type 1 diabetes." },
-  { icon: "🎒", text: "School bags for government-school children in unreached villages." },
-  { icon: "🌳", text: "Trees planted with every new campus." },
-  { icon: "✍️", text: "Teaching careers opened up for tribal young women." },
+  { Icon: Syringe, text: "Insulin sponsorship for children with Type 1 diabetes." },
+  { Icon: Backpack, text: "School bags for government-school children in unreached villages." },
+  { Icon: TreeDeciduous, text: "Trees planted with every new campus." },
+  { Icon: GraduationCap, text: "Teaching careers opened up for tribal young women." },
 ];
 
 function Home() {
@@ -369,9 +369,7 @@ function BetterWorld() {
               key={b.text}
               className="rounded-[--radius-card] bg-meadow-foreground/10 p-6 ring-1 ring-meadow-foreground/20"
             >
-              <span className="text-3xl" aria-hidden="true">
-                {b.icon}
-              </span>
+              <b.Icon className="size-8" strokeWidth={1.5} aria-hidden="true" />
               <p className="mt-4 text-sm leading-relaxed">{b.text}</p>
             </div>
           ))}
