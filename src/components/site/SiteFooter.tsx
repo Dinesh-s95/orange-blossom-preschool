@@ -1,17 +1,15 @@
 import { Link } from "@tanstack/react-router";
 
+const programmeLinks = [
+  { id: "infant-care", label: "Infant Care" },
+  { id: "pre-toddler", label: "Pre-Toddler" },
+  { id: "toddler", label: "Toddler" },
+  { id: "lkg", label: "LKG" },
+  { id: "ukg", label: "UKG" },
+  { id: "daycare", label: "Daycare" },
+] as const;
+
 const columns = [
-  {
-    title: "Programmes",
-    links: [
-      { to: "/programmes/infant-care", label: "Infant Care" },
-      { to: "/programmes/pre-toddler", label: "Pre-Toddler" },
-      { to: "/programmes/toddler", label: "Toddler" },
-      { to: "/programmes/lkg", label: "LKG" },
-      { to: "/programmes/ukg", label: "UKG" },
-      { to: "/programmes/daycare", label: "Daycare" },
-    ],
-  },
   {
     title: "The group",
     links: [
@@ -31,6 +29,7 @@ const columns = [
   },
 ] as const;
 
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-cream-deep">
@@ -47,7 +46,24 @@ export function SiteFooter() {
             India. Every child known by name.
           </p>
         </div>
+        <div>
+          <h4 className="eyebrow text-meadow">Programmes</h4>
+          <ul className="mt-4 space-y-2.5">
+            {programmeLinks.map((p) => (
+              <li key={p.id}>
+                <Link
+                  to="/programmes/$programmeId"
+                  params={{ programmeId: p.id }}
+                  className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
         {columns.map((col) => (
+
           <div key={col.title}>
             <h4 className="eyebrow text-meadow">{col.title}</h4>
             <ul className="mt-4 space-y-2.5">
