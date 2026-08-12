@@ -1,17 +1,15 @@
 import { Link } from "@tanstack/react-router";
 
+const programmeLinks = [
+  { id: "infant-care", label: "Infant Care" },
+  { id: "pre-toddler", label: "Pre-Toddler" },
+  { id: "toddler", label: "Toddler" },
+  { id: "lkg", label: "LKG" },
+  { id: "ukg", label: "UKG" },
+  { id: "daycare", label: "Daycare" },
+] as const;
+
 const columns = [
-  {
-    title: "Programmes",
-    links: [
-      { to: "/programmes/infant-care", label: "Infant Care" },
-      { to: "/programmes/pre-toddler", label: "Pre-Toddler" },
-      { to: "/programmes/toddler", label: "Toddler" },
-      { to: "/programmes/lkg", label: "LKG" },
-      { to: "/programmes/ukg", label: "UKG" },
-      { to: "/programmes/daycare", label: "Daycare" },
-    ],
-  },
   {
     title: "The group",
     links: [
@@ -30,6 +28,7 @@ const columns = [
     ],
   },
 ] as const;
+
 
 export function SiteFooter() {
   return (
