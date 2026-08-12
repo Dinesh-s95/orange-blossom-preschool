@@ -46,7 +46,24 @@ export function SiteFooter() {
             India. Every child known by name.
           </p>
         </div>
+        <div>
+          <h4 className="eyebrow text-meadow">Programmes</h4>
+          <ul className="mt-4 space-y-2.5">
+            {programmeLinks.map((p) => (
+              <li key={p.id}>
+                <Link
+                  to="/programmes/$programmeId"
+                  params={{ programmeId: p.id }}
+                  className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
         {columns.map((col) => (
+
           <div key={col.title}>
             <h4 className="eyebrow text-meadow">{col.title}</h4>
             <ul className="mt-4 space-y-2.5">
