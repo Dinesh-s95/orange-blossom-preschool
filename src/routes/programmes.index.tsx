@@ -4,6 +4,8 @@ import { ArrowRight, Download, Check } from "lucide-react";
 import { programmes, feeSheetPath } from "@/data/programmes";
 import { ProgrammeEmblem } from "@/components/site/ProgrammeEmblem";
 
+const heroPhoto = programmes[3]!.photo;
+
 export const Route = createFileRoute("/programmes/")({
   head: () => ({
     meta: [
@@ -24,8 +26,8 @@ export const Route = createFileRoute("/programmes/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: programmes[3].photo },
-      { name: "twitter:image", content: programmes[3].photo },
+      { property: "og:image", content: heroPhoto },
+      { name: "twitter:image", content: heroPhoto },
     ],
   }),
   component: ProgrammesPage,
@@ -142,8 +144,8 @@ function ProgrammeCards() {
 }
 
 function DayInTheLife() {
-  const [active, setActive] = useState(programmes[0].id);
-  const programme = programmes.find((p) => p.id === active) ?? programmes[0];
+  const [active, setActive] = useState(programmes[0]!.id);
+  const programme = programmes.find((p) => p.id === active) ?? programmes[0]!;
 
   return (
     <section className="bg-cream-deep section-pad">
