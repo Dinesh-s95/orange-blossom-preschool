@@ -1,67 +1,51 @@
-name: Deploy to GitHub Pages
+name: Deploy React App to GitHub Pages
 
 on:
+  # Runs on pushes targeting the default branch
   push:
-    branches: [main]
+    branches: ["main"] # Change this to "master" if that is your default branch
+
+  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Allow the workflow to publish to GitHub Pages via OIDC
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Only one Pages deploy at a time; don't cancel a run mid-deploy
+# Allow only one concurrent deployment
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: "pages"
+  cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build static site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@v1
         with:
           bun-version: latest
 
       - name: Install dependencies
-        # NOTE: --frozen-lockfile is intentionally omitted so CI can pick up the
-        # Vite v7 pin (see package.json) even before bun.lock is regenerated
-        # locally. Re-add --frozen-lockfile once you commit an updated bun.lock.
         run: bun install
 
-      - name: Build (Nitro github_pages preset)
-        env:
-          # Nitro's github_pages preset produces a fully static site in
-          # .output/public with .nojekyll and an SPA 404.html fallback.
-          NITRO_PRESET: github_pages
-          # Serve assets from the project sub-path (https://<user>.github.io/<repo>/).
-          # Override this if you deploy to a user/org root or a custom domain.
-          BASE_URL: /${{ github.event.repository.name }}/
-          VITE_BASE_URL: /${{ github.event.repository.name }}/
+      - name: Build project
         run: bun run build
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .output/public
+          # This tells GitHub to ONLY upload the built React files, not the whole repo
+          path: './dist' 
 
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
