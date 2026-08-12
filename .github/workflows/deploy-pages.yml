@@ -45,7 +45,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # Tells GitHub to only package the Vite build output directory
-          path: './build' 
+          path: './.output/public' 
 
   # ------------------------------------------------------------------
   # 2. DEPLOY JOB
