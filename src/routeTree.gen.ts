@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CareAndSafetyRouteImport } from './routes/care-and-safety'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExpansionRouteImport } from './routes/expansion'
@@ -23,6 +24,11 @@ import { Route as ProgrammesProgrammeIdRouteImport } from './routes/programmes.$
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareAndSafetyRoute = CareAndSafetyRouteImport.update({
+  id: '/care-and-safety',
+  path: '/care-and-safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -73,6 +79,7 @@ const ProgrammesProgrammeIdRoute = ProgrammesProgrammeIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/care-and-safety': typeof CareAndSafetyRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/expansion': typeof ExpansionRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/care-and-safety': typeof CareAndSafetyRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/expansion': typeof ExpansionRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/care-and-safety': typeof CareAndSafetyRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/expansion': typeof ExpansionRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/care-and-safety'
     | '/careers'
     | '/contact'
     | '/expansion'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/care-and-safety'
     | '/careers'
     | '/contact'
     | '/expansion'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/care-and-safety'
     | '/careers'
     | '/contact'
     | '/expansion'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CareAndSafetyRoute: typeof CareAndSafetyRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   ExpansionRoute: typeof ExpansionRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/care-and-safety': {
+      id: '/care-and-safety'
+      path: '/care-and-safety'
+      fullPath: '/care-and-safety'
+      preLoaderRoute: typeof CareAndSafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CareAndSafetyRoute: CareAndSafetyRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   ExpansionRoute: ExpansionRoute,
